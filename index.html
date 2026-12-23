@@ -9,7 +9,8 @@ canvas{display:block}#dc{position:fixed;inset:0;z-index:5;touch-action:none}.v{p
 .p{flex:1;min-width:0}.p b{display:block;font-weight:600;font-size:11px;letter-spacing:.24em;margin-bottom:6px;opacity:.8}.r{text-align:right}
 .bar{height:6px;background:#ffffff22;position:relative;overflow:hidden}.bar i{position:absolute;inset:0;transform-origin:right;transition:transform .08s}.r i{transform-origin:left}.t{background:#ffffff77}.f{background:#6fb3ff}.r .f{background:#f0584a}
 #hint,#spell{position:fixed;left:0;right:0;text-align:center;pointer-events:none;z-index:8;opacity:0;transition:opacity .25s}#hint{top:72px;font-size:12px;opacity:.0;color:#cfcac0}#spell{top:38%;font-size:15px;letter-spacing:.34em}
-#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:300 clamp(40px,10vw,84px) system-ui,sans-serif;letter-spacing:.22em;color:#fff;z-index:9;pointer-events:none}#msg span{animation:pop .5s ease-out}@keyframes pop{from{opacity:0;transform:scale(1.2)}}#msg small{font-size:12px;letter-spacing:.2em;margin-top:14px;opacity:.7}
+#msg{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:300 clamp(40px,10vw,84px) system-ui,sans-serif;letter-spacing:.22em;color:#fff;z-index:9;pointer-events:none}#msg span{animation:pop .5s ease-out}@keyframes pop{from{opacity:0;transform:scale(1.2)}}#msg small{font-size:clamp(18px,4.2vw,26px);font-weight:500;letter-spacing:.2em;margin-top:18px;opacity:1;text-shadow:0 0 12px rgba(0,0,0,.9),0 0 3px #000;animation:tp 1.4s ease-in-out infinite}
+@keyframes tp{50%{opacity:.55}}
 #ui{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px;z-index:10;pointer-events:none}#ui>*{pointer-events:auto}
 #mv{display:flex;gap:10px}#mv button{width:62px;height:62px;border-radius:50%;border:1.5px solid #ffffff55;background:#0006;color:#e8e6e1;font-size:20px;touch-action:none}#mv button:active{background:#ffffff33}
 #runes{display:flex;gap:16px}.ic{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:9px;letter-spacing:.14em;opacity:calc(1 - var(--c,0)*.75);transition:transform .15s}
@@ -28,6 +29,12 @@ canvas{display:block}#dc{position:fixed;inset:0;z-index:5;touch-action:none}.v{p
 #menu .g{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:18px;max-width:640px}#menu .cd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#a8a49a;letter-spacing:.06em}#menu .cd b{color:#fff;letter-spacing:.24em;font-size:11px;margin:6px 0 0}
 #menu .cd svg{width:100%;max-width:150px;height:auto;overflow:visible}.gh{fill:none;stroke:#e8e6e1;stroke-opacity:.22;stroke-width:2;stroke-dasharray:3 4;stroke-linecap:round;stroke-linejoin:round}.st{fill:none;stroke:#9fd8ff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #9fd8ff)}.fg .cu{fill:#fff;stroke:#111;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #0008)}.rp{fill:none;stroke:#fff;stroke-width:1.2}
 #menu p.sm{font-size:11px;color:#8d897f}
+#menu b small{font-weight:400;font-size:10px;letter-spacing:.12em;color:#b8b3a6;margin-left:6px}
+#menu .ul{display:flex;align-items:center;gap:6px;text-align:left;margin-top:4px;color:#a8a49a;font-size:11px;letter-spacing:.06em}
+#menu .ul b{color:#fff;letter-spacing:.24em;font-size:11px;margin:0 0 3px}
+#menu .ul svg.cr{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:cg 3s ease-in-out infinite}
+#menu .ul svg.cr .cf{fill:#fff;fill-opacity:.4;stroke:none}
+@keyframes cg{0%{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}75%{filter:drop-shadow(0 0 10px rgba(255,255,255,.85))}100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}}
 #win{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(52,40,10,.5),rgba(4,5,7,.9) 80%);touch-action:auto}
 #win.on{display:flex;animation:wf 1s ease-out}@keyframes wf{from{opacity:0}}
 #win canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -40,7 +47,7 @@ canvas{display:block}#dc{position:fixed;inset:0;z-index:5;touch-action:none}.v{p
 </style></head><body>
 <canvas id="dc"></canvas><div class="v"></div><div id="red"></div>
 <div id="hud"><div class="p l" id="hp"><b>LYRA</b><div class="bar"><i class="t"></i><i class="f"></i></div></div><div class="p r" id="ho"><b id="gn">GROM · LV 1</b><div class="bar"><i class="t"></i><i class="f"></i></div></div></div>
-<div id="menu"><h1>RUNE DUEL</h1><p>DRAW THESE RUNES ON THE SCREEN</p><div class="g"><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M18 72 L102 18"/><path class="st" d="M18 72 L102 18" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M18 72 L102 18" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>BLADE</b><span>Slice rocks · strike the demon</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M60 12 A30 30 0 1 1 59.9 12"/><path class="st" d="M60 12 A30 30 0 1 1 59.9 12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M60 12 A30 30 0 1 1 59.9 12" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>ORB</b><span>Heavy hit · wobbling flight</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45"/><path class="st" d="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>HEAL</b><span>Restore health · 3 uses</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M24 16 L60 74 L96 16"/><path class="st" d="M24 16 L60 74 L96 16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M24 16 L60 74 L96 16" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>SHIELD</b><span>Blocks every attack</span></div></div><p class="sm">◀ ▶ dodge between lanes &nbsp;·&nbsp; hold the crystal to charge your ultimate</p><button id="start">START</button></div>
+<div id="menu"><h1>RUNE DUEL</h1><p>符文對決 ｜ 在畫面畫出符文施展魔法</p><div class="g"><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M18 72 L102 18"/><path class="st" d="M18 72 L102 18" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M18 72 L102 18" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>BLADE<small>光刀</small></b><span>斬碎岩石 · 攻擊魔人</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M60 12 A30 30 0 1 1 59.9 12"/><path class="st" d="M60 12 A30 30 0 1 1 59.9 12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M60 12 A30 30 0 1 1 59.9 12" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>ORB<small>亂流光球</small></b><span>重擊 · 蛇行飛行</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45"/><path class="st" d="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M60 45 C72 25 100 20 100 45 C100 70 72 65 60 45 C48 25 20 20 20 45 C20 70 48 65 60 45" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>HEAL<small>治癒</small></b><span>恢復生命 · 限用 3 次</span></div><div class="cd"><svg viewBox="0 0 120 90"><path class="gh" d="M24 16 L60 74 L96 16"/><path class="st" d="M24 16 L60 74 L96 16" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.75;1" dur="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.75;.88;.96;1" dur="1.7s" repeatCount="indefinite"/></path><g class="fg"><animateMotion path="M24 16 L60 74 L96 16" dur="1.7s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;.75;1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.88;.96;1" dur="1.7s" repeatCount="indefinite"/><g transform="rotate(-8) scale(1.05)"><path class="cu" d="M-3,3 A3,3 0 0 1 3,3 V12.6 A2.2,2.2 0 0 1 7.4,12.6 A2.2,2.2 0 0 1 11.8,13.2 A2.2,2.2 0 0 1 16,14.4 V22 C16,26.5 13,29.5 9,29.5 H-1 C-3,26.5 -6,24 -9.5,21 A2.3,2.3 0 0 1 -6.2,17.6 L-3,20.8 Z"/><path d="M7.4,14.6V21M11.8,15.2V21" fill="none" stroke="#111" stroke-width=".9" stroke-linecap="round"/></g><circle class="rp" r="4"><animate attributeName="r" values="3;11" dur=".55s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur=".55s" repeatCount="indefinite"/></circle></g></svg><b>SHIELD<small>護盾</small></b><span>擋下所有攻擊</span></div></div><div class="ul"><svg class="cr" viewBox="0 0 24 24"><defs><clipPath id="cc"><rect x="0" width="24" height="24" y="24"><animate attributeName="y" values="24;0;0;24" keyTimes="0;.75;.92;1" dur="3s" repeatCount="indefinite"/></rect></clipPath></defs><path class="cf" d="M7 3h10l4 6-9 12L3 9z" clip-path="url(#cc)"/><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M9 3l-2 6 5 12M15 3l2 6-5 12"/></svg><div><b>SWORD RAIN<small>天降劍雨</small></b><span>按住右側水晶蓄力 3 秒，釋放劍雨 · 整場限用 1 次</span></div></div><button id="start">START</button></div>
 <div id="win"><canvas id="cf"></canvas><h2>VICTORY</h2><h1>CONGRATULATIONS</h1><p>All 6 levels cleared. The demon is defeated.</p><button id="again">PLAY AGAIN</button></div>
 <div id="hint"></div><div id="spell"></div><div id="msg"></div><div id="s" hidden></div><div id="ultbar"><div class="ub"><i></i></div><span>ULTIMATE</span></div><button id="mute" aria-label="Music">♪</button>
 <button id="ult" aria-label="Ultimate"><svg viewBox="0 0 24 24"><path d="M7 3h10l4 6-9 12L3 9z"/><path d="M3 9h18M9 3l-2 6 5 12M15 3l2 6-5 12"/></svg></button>
@@ -67,7 +74,7 @@ try{comp=new T.EffectComposer(R);comp.addPass(new T.RenderPass(S,cam));comp.addP
 comp.addPass(new T.ShaderPass({uniforms:{tDiffuse:{value:null}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}',fragmentShader:'uniform sampler2D tDiffuse;varying vec2 v;void main(){vec3 c=texture2D(tDiffuse,v).rgb*1.15;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(.4545));c*=smoothstep(.9,.3,distance(v,vec2(.5)));gl_FragColor=vec4(c,1.);}'}))}catch(e){comp=null}
 if(!comp)R.toneMapping=T.ACESFilmicToneMapping;
 addEventListener('resize',size);size();
-S.add(new T.HemisphereLight(0x7080a0,0x101012,.55));
+const hemi=new T.HemisphereLight(0x7080a0,0x101012,.55);S.add(hemi);
 const sp1=new T.SpotLight(0xdfe8ff,2.4,60,.5,.7,1);sp1.position.set(7,16,10);sp1.target.position.set(0,2,-2);
 const sp2=new T.SpotLight(0xff6a50,3.2,70,.4,.6,1);sp2.position.set(0,24,-10);sp2.target.position.set(0,3,Z0);
 [sp1,sp2].forEach(s=>{s.castShadow=true;s.shadow.mapSize.set(1024,1024);s.shadow.bias=-.0003;S.add(s,s.target)});
@@ -130,6 +137,8 @@ const shM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.Add
 const P={lane:1,x:0,hp:100,tr:100,sh:0,shf:0,cd:{b:0,o:0,h:0,s:0},ch:0,on:0,cast:0,fall:0,hit:0,dj:0,dd:0,an:{k:'',t:9},fire:null,ultUsed:0,healUsed:0},O={max:100,lane:1,x:0,hp:100,tr:100,st:'idle',t:0,cd:1.5,guard:0,dc:0,rc:0,sc:6,fired:0,pend:null,fl:0,fall:0,spin:0,r:Array(13).fill(0)};
 const CD={b:.45,o:1.8,h:5,s:9},LF=[0,0,0],RK=[],X=[],ICS={};document.querySelectorAll('.ic').forEach(e=>ICS[e.dataset.k]=e);
 const add=(o,fn)=>{X.push({o,fn,t:0});if(o)S.add(o)},hand=(i=6)=>{mbones[i].localToWorld(v3.set(0,-.4,0));return v3.clone()},oc=()=>new T.Vector3(O.x,4.6,Z0);
+const FLP=[...Array(260)].map(()=>{const f=new T.Sprite(new T.SpriteMaterial({map:puffT,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));f.userData={life:0,v:new T.Vector3()};S.add(f);return f});let fi_=0;
+const flame=(x,y,z,big)=>{const f=FLP[fi_++%260],u=f.userData;f.position.set(x,y,z);f.material.color.setRGB(2.2,.55+Math.random()*.5,.08);u.life=1;u.big=big?1.7:1;u.v.set(rnd(-.4,.4),rnd(1.6,3.4),rnd(-.4,.4))};
 const fx=(x,y,z,vx,vy,vz,c)=>{const s=sparks[si_++%140],u=s.userData;s.position.set(x,y,z);s.material.color.set(c);u.life=1;u.v.set(vx,vy,vz)};
 const hint=t=>{const h=$('hint');h.textContent=t;h.style.opacity=1;clearTimeout(hint.h);hint.h=setTimeout(()=>h.style.opacity=0,1500)};
 const spellTxt=t=>{const e=$('spell');e.textContent=t;e.style.opacity=1;clearTimeout(spellTxt.h);spellTxt.h=setTimeout(()=>e.style.opacity=0,800)};
@@ -512,7 +521,120 @@ class DawnChargeBGM {
     this.step = 0;
   }
 }
-const bgm=new DawnChargeBGM(114),MU={on:true,lv:.45,s:0};
+/* ===== Lv6 緊張版：繼承原版，換掉編曲 ===== */
+class TenseBGM extends DawnChargeBGM {
+  constructor(bpm = 158) {
+    super(bpm);
+    this.mix = { drums: 1.05, snare: 0.9, brass: 0.9, ostinato: 0.85, horn: 0.95, choir: 0.8 };
+  }
+  init() { super.init(); this.masterGain.gain.value = 0.72; }
+  // 低頻心跳底噪
+  playSub(time, midi, dur, g = 0.22) {
+    const o = this.ctx.createOscillator(), gn = this.ctx.createGain();
+    o.type = "sine"; o.frequency.value = this.midiToFreq(midi);
+    gn.gain.setValueAtTime(0.001, time);
+    gn.gain.linearRampToValueAtTime(g, time + 0.2);
+    gn.gain.setValueAtTime(g, time + dur - 0.25);
+    gn.gain.exponentialRampToValueAtTime(0.001, time + dur);
+    o.connect(gn); gn.connect(this.shaper);
+    o.start(time); o.stop(time + dur + 0.05);
+  }
+  // 不和諧銅管重擊（E + F + Bb：半音 + 三全音）
+  playStab(time, midi, g = 0.2) {
+    [0, 1, 6, 12].forEach((iv, k) => {
+      const o = this.ctx.createOscillator(), f = this.ctx.createBiquadFilter(), gn = this.ctx.createGain();
+      o.type = "sawtooth"; o.frequency.value = this.midiToFreq(midi + iv);
+      f.type = "lowpass"; f.frequency.setValueAtTime(2600, time); f.frequency.exponentialRampToValueAtTime(380, time + 0.7);
+      gn.gain.setValueAtTime(0.001, time);
+      gn.gain.linearRampToValueAtTime(g * (k === 0 ? 1 : 0.55) * this.mix.brass, time + 0.012);
+      gn.gain.exponentialRampToValueAtTime(0.001, time + 0.8);
+      o.connect(f); f.connect(gn); gn.connect(this.shaper); gn.connect(this.sendBus);
+      o.start(time); o.stop(time + 0.85);
+    });
+  }
+  // 上升的噪音警報（營造逼近感）
+  playRiser(time, dur, g = 0.2) {
+    const n = this.ctx.createBufferSource(); n.buffer = this.noiseBuffer; n.loop = true;
+    const f = this.ctx.createBiquadFilter(); f.type = "bandpass"; f.Q.value = 2.5;
+    f.frequency.setValueAtTime(300, time); f.frequency.exponentialRampToValueAtTime(6500, time + dur);
+    const gn = this.ctx.createGain();
+    gn.gain.setValueAtTime(0.001, time); gn.gain.exponentialRampToValueAtTime(g, time + dur * 0.95); gn.gain.linearRampToValueAtTime(0.001, time + dur);
+    n.connect(f); f.connect(gn); gn.connect(this.shaper);
+    n.start(time); n.stop(time + dur + 0.05);
+    const o = this.ctx.createOscillator(), og = this.ctx.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(this.midiToFreq(52), time); o.frequency.exponentialRampToValueAtTime(this.midiToFreq(88), time + dur);
+    const of = this.ctx.createBiquadFilter(); of.type = "lowpass"; of.frequency.value = 1800;
+    og.gain.setValueAtTime(0.001, time); og.gain.exponentialRampToValueAtTime(g * 0.35, time + dur * 0.95); og.gain.linearRampToValueAtTime(0.001, time + dur);
+    o.connect(of); of.connect(og); og.connect(this.shaper); o.start(time); o.stop(time + dur + 0.05);
+  }
+
+  scheduleStep(step, time) {
+    const stepDur = 60 / this.bpm / 4;
+    const bar = Math.floor(step / 16), b = step % 16;
+    // E 弗里吉亞：E / F(半音壓迫) / Bb(三全音)
+    const roots = [40,40,41,40,  40,40,34,41,  40,41,40,34,  40,41,34,41];
+    const root = roots[bar];
+    const hot = bar >= 2;            // 第 3 小節起就全面加壓
+    const frantic = bar >= 7;
+
+    // 低音底：銅管 + 次低頻
+    if (b === 0) {
+      this.playBrassDrone(time, root, stepDur * 16, hot ? 0.2 : 0.16);
+      this.playSub(time, root, stepDur * 16, hot ? 0.26 : 0.2);
+      if (bar % 4 === 0) this.playStab(time, root + 12, hot ? 0.22 : 0.17);
+      {          // 半音疊音合唱，不安感（一開始就有）
+        this.playChoir(time, root + 12, stepDur * 16, hot ? 0.1 : 0.07);
+        this.playChoir(time, root + 13, stepDur * 16, hot ? 0.07 : 0.045);
+      }
+    }
+
+    // 心跳式戰鼓：咚—咚咚 / 咚—咚咚
+    if (b === 0 || b === 8) this.playWarDrum(time, hot ? 1.1 : 0.95, 118, 34, 0.5);
+    if (b === 3 || b === 11) this.playWarDrum(time, hot ? 0.85 : 0.7, 105, 38, 0.3);
+    if (hot && (b === 6 || b === 14)) this.playWarDrum(time, 0.65, 100, 40, 0.22);
+    if (bar >= 1 && (b === 2 || b === 10)) this.playWarDrum(time, 0.5, 100, 42, 0.18);
+    if (frantic && (b === 5 || b === 13 || b === 7 || b === 15)) this.playWarDrum(time, 0.55, 100, 40, 0.2);
+
+    // 小鼓：反拍 + 每 4 小節尾端的滾奏
+    if (b === 4 || b === 12) this.playSnare(time, hot ? 0.75 : 0.5);
+    if (hot && (b === 2 || b === 10)) this.playSnare(time, 0.28);
+    if (bar % 4 === 3 && b >= 4 || bar === 0 && b >= 12) this.playSnare(time, 0.3 + (b % 16) * 0.04);
+    if (hot && b % 2 === 1) this.playSnare(time, frantic ? 0.26 : 0.17);
+    if (frantic && b % 4 === 2) this.playSnare(time, 0.3);
+
+    // 十六分音符不安 ostinato（半音 + 三全音跳動）
+    const pat = [0,0,12,0, 1,0,12,0, 0,0,13,0, 6,0,1,0];
+    if (pat[b] !== 0 || b % 2 === 0) {
+      const accent = b % 4 === 0 ? 1.25 : 0.85;
+      this.playOstinato(time, root + 12 + pat[b], stepDur * 1.1, (hot ? 0.15 : 0.12) * accent);
+    }
+
+    // 主旋律：低沉、半音下行，後半段變成急促警報
+    const E5 = 76, F5 = 77, Eb5 = 75, Bb4 = 70;
+    const melody = {
+      4:  [{b:0,n:64,d:4},{b:4,n:65,d:4},{b:8,n:64,d:4},{b:12,n:70,d:4}],
+      5:  [{b:0,n:E5,d:6},{b:6,n:Eb5,d:2},{b:8,n:E5,d:4},{b:12,n:Bb4,d:4}],
+      6:  [{b:0,n:65,d:4},{b:4,n:64,d:4},{b:8,n:58,d:8}],
+      7:  [{b:0,n:59,d:4},{b:4,n:65,d:4},{b:8,n:64,d:8}],
+      8:  [{b:0,n:E5,d:8},{b:8,n:F5,d:8}],
+      9:  [{b:0,n:82,d:8},{b:8,n:81,d:8}],
+      10: [{b:0,n:E5,d:4},{b:4,n:F5,d:4},{b:8,n:E5,d:4},{b:12,n:Bb4,d:4}],
+      11: [{b:0,n:Bb4,d:16}],
+      12: [0,2,4,6,8,10,12,14].map((x,i)=>({b:x,n:[E5,F5,E5,Bb4,E5,F5,E5,Bb4][i],d:2})),
+      13: [0,2,4,6,8,10,12,14].map((x,i)=>({b:x,n:[F5,77+1,F5,E5,F5,78,F5,E5][i],d:2})),
+      14: [{b:0,n:82,d:16}],
+      15: [{b:0,n:E5,d:2},{b:2,n:Eb5,d:2},{b:4,n:E5,d:2},{b:6,n:Eb5,d:2},{b:8,n:E5,d:8}]
+    }[[4,5,6,7,8,9,10,11,12,13,10,11,12,13,14,15][bar]];
+    if (melody) for (const nt of melody) if (nt.b === b) this.playHorn(time, nt.n, stepDur * nt.d * 0.85, hot ? 0.2 : 0.16);
+
+    // 警報上升音：每 4 小節最後一小節，全曲收尾最長
+    if (bar % 4 === 3 && b === 0) this.playRiser(time, stepDur * 16, bar === 15 ? 0.26 : 0.17);
+    else if (frantic && bar % 2 === 1 && b === 8) this.playRiser(time, stepDur * 8, 0.12);
+  }
+}
+
+let bgm=new DawnChargeBGM(114);const bgmN=bgm,bgmT=new TenseBGM(158),MU={on:true,lv:.45,s:0};
+function pickBgm(l){const w=l>=6?bgmT:bgmN;if(w===bgm)return;const old=bgm;bgm=w;try{old.setVolume(0);setTimeout(()=>{if(bgm!==old)old.stop()},400);if(MU.s){bgm.play().then(()=>bgm.setVolume(MU.on?.6:0))}}catch(e){}}
 function startMusic(){try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume()}catch(e){}try{bgm.play();if(!MU.s){MU.s=1;bgm.setVolume(MU.on?.6:0)}}catch(e){}}
 addEventListener('pointerdown',startMusic);addEventListener('keydown',startMusic);
 $('mute').onclick=()=>{MU.on=!MU.on;bgm.setVolume(MU.on?.6:0);$('mute').style.opacity=MU.on?1:.4};
@@ -520,8 +642,8 @@ const cr=new T.Sprite(new T.SpriteMaterial({map:ringT,color:0xffe9a8,transparent
 const HUES=[0,190,-85,135,0,0],LP={dm:1,cd:1,rt:1.9,rc:0,sp:12,ch:0,tm:1,gl:0};G.lv=1;G.next=1;
 og.hue=0;og.dark=0;og.tint=new T.Vector3(1,1,1);og.ta=0;og.mat.emissiveMap=map;og.mat.needsUpdate=true;og.mat.onBeforeCompile=sh=>{sh.uniforms.uHue={value:og.hue};sh.uniforms.uDark={value:og.dark};sh.uniforms.uTint={value:og.tint};sh.uniforms.uTa={value:og.ta};og.sh=sh;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uHue,uDark,uTa;uniform vec3 uTint;').replace('#include <map_fragment>','#include <map_fragment>\n{vec3 k=normalize(vec3(1.));float c=cos(uHue),s=sin(uHue);diffuseColor.rgb=diffuseColor.rgb*c+cross(k,diffuseColor.rgb)*s+k*dot(k,diffuseColor.rgb)*(1.-c);float lm=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(lm)*uTint,uTa);diffuseColor.rgb*=mix(1.,.012,uDark);}')};
 function applyLevel(){const l=Math.min(6,G.lv),n=l-1;G.lv=l;LP.dm=1.2+.15*n;LP.cd=Math.max(.5,Math.pow(.88,n));LP.rt=Math.max(1.1,1.7/(1+.07*n));LP.rc=Math.min(.3,.06*n);LP.sp=Math.max(4,10-2*n);LP.ch=Math.min(.55,.1*n);LP.tm=1+.1*n;LP.gl=n===4?.15:n===5?.12:0;O.max=130+25*n;
- const sh=HUES[n];og.hue=sh*Math.PI/180;og.dark=n>=4?1:0;og.ta=n===3?1:0;og.tint.set(.3,.85,3.2);sp2.color.set(n===3?0x5a8cff:n===5?0x3a3a44:0xff6a50);rimO.color.set(n===3?0x3a78ff:n===5?0xff5010:0xff3a2a);if(og.sh)og.sh.uniforms.uTa.value=og.ta;if(og.sh){og.sh.uniforms.uHue.value=og.hue;og.sh.uniforms.uDark.value=og.dark}og.grp.scale.setScalar(2.2*Math.min(1.3,1+.03*n));
- $('ho').querySelector('.f').style.background=n===5?'#ff6a14':n===4?'#c41818':'hsl('+((85+sh+360)%360)+',75%,56%)';$('gn').textContent='GROM · LV '+l+'/6';bgm.setBpm(114+3*n)}
+ const sh=HUES[n];og.hue=sh*Math.PI/180;og.dark=n>=4?1:0;og.ta=n===3?1:0;og.tint.set(.3,.85,3.2);sp2.color.set(n===3?0x5a8cff:n===5?0x3a3a44:0xff6a50);rimO.color.set(n===3?0x3a78ff:n===5?0xff5010:0xff3a2a);hemi.intensity=n===5?.16:.55;sp1.intensity=n===5?1.1:2.4;S.fog.density=n===5?.042:.026;S.fog.color.set(n===5?0x070506:0x16171a);S.background.set(n===5?0x070506:0x16171a);if(og.sh)og.sh.uniforms.uTa.value=og.ta;if(og.sh){og.sh.uniforms.uHue.value=og.hue;og.sh.uniforms.uDark.value=og.dark}og.grp.scale.setScalar(2.2*Math.min(1.3,1+.03*n));
+ $('ho').querySelector('.f').style.background=n===5?'#ff6a14':n===4?'#c41818':'hsl('+((85+sh+360)%360)+',75%,56%)';$('gn').textContent='GROM · LV '+l+'/6';pickBgm(l);if(l<6)bgm.setBpm(114+3*n)}
 const CF={a:[],run:0};
 function confetti(on){const cv=$('cf'),g=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;if(!on){CF.run=0;g.clearRect(0,0,cv.width,cv.height);return}if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;CF.run=1;
  CF.a=Array.from({length:130},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,vx:(Math.random()-.5)*1.2,vy:1.6+Math.random()*2.6,r:Math.random()*6,vr:(Math.random()-.5)*.2,w:5+Math.random()*6,h:8+Math.random()*8,c:['#f2d98a','#9fd8ff','#ff9488','#bdf5b0','#d8b8ff'][Math.random()*5|0]}));
@@ -546,6 +668,7 @@ function rock(){og.bones[6].localToWorld(v3.set(0,-1.2,0));const p0=v3.clone(),l
  add(m,(dt,e)=>{const u=e.t/LP.rt;if(r.dead){RK.splice(RK.indexOf(r),1);return false}
   m.position.set(p0.x+(tx-p0.x)*u,p0.y+(1.2-p0.y)*u+20*u*(1-u),p0.z*(1-u));m.rotation.x+=dt*5;m.rotation.y+=dt*3;
   if(u>=1){RK.splice(RK.indexOf(r),1);if(Math.abs(P.x-tx)<2.4)hurtP(14);spark(m.position.x,1,0,10,0);burst(m.position.x,0,10,2.5);return false}})}
+function crack(r){r.hp--;const q=r.m.position;r.m.material.emissive.setRGB(.9,.35,.05);spark(q.x,q.y,0,14,q.z);ring(q.x,q.y,3,0xffc080,q.z);snd(180,.2,.5,1);G.shake=Math.max(G.shake,.3);for(let i=0;i<10;i++)fx(q.x+rnd(-3,3),q.y+rnd(0,2),q.z,rnd(-4,4),rnd(1,5),rnd(-3,3),0xb0a090)}
 function shatter(r){r.dead=true;const p=r.m.position;spark(p.x,p.y,0,16,p.z);ring(p.x,p.y,4,0xffffff,p.z);snd(220,.25,.5);for(let i=0;i<8;i++)fx(p.x,p.y,p.z,rnd(-6,6),rnd(0,6),rnd(-6,6),0xb0a090);G.shake=Math.max(G.shake,.2)}
 function clap(){snd(90,.3,.7);ring(O.x,4.5,6,0xffd0a0,Z0+3);G.shake=.3;const m=new T.Mesh(new T.PlaneGeometry(4.2,3.4),bm(0xffffff));m.material.color.setRGB(3,1.2,.4);m.position.set(0,1.7,Z0+3);
  add(m,dt=>{m.position.z+=18*dt;fx(rnd(-2,2),rnd(.2,3),m.position.z,0,rnd(0,2),0,0xffa050);if(m.position.z>-.6){if(Math.abs(P.x)<2.5)hurtP(20);return false}})}
@@ -562,9 +685,9 @@ const tvs='varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*mo
  mkFire=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,uniforms:{t:{value:0}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float t;varying vec2 v;void main(){float f=.5+.5*sin(v.x*14.+t*10.)*sin(v.y*9.-t*14.);gl_FragColor=vec4(vec3(2.4,.8,.15)*(.35+f)*smoothstep(0.,.25,v.y)*smoothstep(1.,.5,v.y)*smoothstep(0.,.12,v.x)*smoothstep(1.,.88,v.x),1.);}'}),
  TG=new T.ConeGeometry(2.4,7,16,1,true),FG=new T.PlaneGeometry(4.2,6);TG.rotateX(Math.PI);
 function boulder(){const cx=O.bs?2.5:-2.5,geo=new T.CylinderGeometry(3,3,8.6,9,2);geo.rotateZ(Math.PI/2);const ps=geo.attributes.position;for(let i=0;i<ps.count;i++)ps.setXYZ(i,ps.getX(i)+rnd(-.3,.3),ps.getY(i)+rnd(-.3,.3),ps.getZ(i)+rnd(-.3,.3));geo.computeVertexNormals();
- const m=new T.Mesh(geo,RMt);m.castShadow=true;m.position.set(cx,3,Z0+3);snd(80,.9,.5,1);let hit=0;
- add(m,dt=>{m.position.z+=15*dt;m.rotation.x+=5*dt;fx(cx+rnd(-4.3,4.3),.3,m.position.z+2.5,0,rnd(1,3),0,0x8a8070);G.shake=Math.max(G.shake,.12);
-  if(!hit&&m.position.z>-3.2){hit=1;if(Math.abs(P.x-cx)<4.6)hurtP(24)}if(m.position.z>2)return false})}
+ const m=new T.Mesh(geo,RMt.clone()),r={m,dead:false,hp:2,bw:4.3};m.castShadow=true;m.position.set(cx,3,Z0+3);RK.push(r);hint('Boulder — two blades break it, or dodge!');snd(80,.9,.5,1);let hit=0;
+ add(m,dt=>{if(r.dead){RK.splice(RK.indexOf(r),1);return false}m.position.z+=15*dt;m.rotation.x+=5*dt;fx(cx+rnd(-4.3,4.3),.3,m.position.z+2.5,0,rnd(1,3),0,0x8a8070);G.shake=Math.max(G.shake,.12);
+  if(!hit&&m.position.z>-3.2){hit=1;if(Math.abs(P.x-cx)<4.6)hurtP(24)}if(m.position.z>2){RK.splice(RK.indexOf(r),1);return false}})}
 function tornado(){snd(120,1,.4,1);for(let i=0;i<2;i++){const m=new T.Mesh(TG,mkTor());m.position.set(i?3:-3,3.5,Z0+3);let tx=m.position.x,sw=0,hit=0;
  add(m,(dt,e)=>{sw-=dt;if(sw<=0){sw=rnd(.3,.6);tx=LX[Math.floor(rnd(0,3))]+rnd(-1,1)}m.position.x+=cl(tx-m.position.x,-9*dt,9*dt);m.position.z+=10.5*dt;m.rotation.y+=dt*9;m.material.uniforms.t.value=e.t;fx(m.position.x+rnd(-2,2),rnd(.2,1),m.position.z,rnd(-2,2),rnd(1,4),0,0x9aa0a8);
   if(!hit&&m.position.z>-1.8&&Math.abs(P.x-m.position.x)<2.2){hit=1;hurtP(20)}if(m.position.z>2.5)return false})}}
@@ -603,10 +726,10 @@ const BG=new T.BoxGeometry(.16,.16,3.4),SW=new T.ConeGeometry(.14,1.8,6);SW.rota
 const proj=p=>{const q=p.clone().project(cam);return{x:(q.x+1)/2*innerWidth,y:(1-q.y)/2*innerHeight}};
 function rayPt(x,y){v3.set(x/innerWidth*2-1,1-y/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize();const t=v3.z<-.01?(Z0-cam.position.z)/v3.z:60;return cam.position.clone().addScaledVector(v3,t)}
 function segD(p,a,b){const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy,t=l?cl(((p.x-a.x)*dx+(p.y-a.y)*dy)/l,0,1):0;return Math.hypot(p.x-a.x-dx*t,p.y-a.y-dy*t)}
-function sBlade(pts){let cut=0;RK.slice().forEach(r=>{if(r.dead)return;const q=proj(r.m.position),rad=40+1.5*innerHeight/(1.2*cam.position.distanceTo(r.m.position));for(let i=1;i<pts.length;i++)if(segD(q,pts[i-1],pts[i])<rad){shatter(r);cut=1;break}});if(cut)return;
+function sBlade(pts){let cut=0;RK.slice().forEach(r=>{if(r.dead)return;const q=proj(r.m.position),rad=40+1.5*innerHeight/(1.2*cam.position.distanceTo(r.m.position));for(let i=1;i<pts.length;i++)if(segD(q,pts[i-1],pts[i])<rad*(r.bw?2.2:1)){if(r.hp>1)crack(r);else shatter(r);cut=1;break}});if(cut)return;
  let mx=0,my=0;pts.forEach(p=>{mx+=p.x;my+=p.y});mx/=pts.length;my/=pts.length;let tg=rayPt(mx,my);const op=proj(oc());if(Math.hypot(mx-op.x,my-op.y)<innerHeight*.17)tg=oc();
  P.fire={at:.2,fn:()=>{const o=hand(6),d=tg.clone().sub(o).normalize(),m=new T.Mesh(BG,bm(0xffffff));m.material.color.setRGB(2,3,4);m.position.copy(o);m.lookAt(o.clone().add(d));let hit=0;snd(600,.15,.2,1);react(tg.x,0);
- add(m,dt=>{const p=m.position;p.addScaledVector(d,80*dt);fx(p.x,p.y,p.z,0,0,0,0x9fd8ff);let blk=0;RK.forEach(r=>{if(!r.dead&&p.distanceTo(r.m.position)<2){shatter(r);blk=1}});if(blk)return false;
+ add(m,dt=>{const p=m.position;p.addScaledVector(d,80*dt);fx(p.x,p.y,p.z,0,0,0,0x9fd8ff);let blk=0;RK.forEach(r=>{if(blk||r.dead)return;const q=r.m.position;if(r.bw?(Math.abs(p.x-q.x)<r.bw&&Math.abs(p.z-q.z)<3.2&&p.y<6.5):p.distanceTo(q)<2){blk=1;if(r.hp>1)crack(r);else shatter(r)}});if(blk)return false;
   if(!hit&&p.z<Z0+1.6&&p.z>Z0-4&&Math.abs(p.x-O.x)<2.6&&p.y>0&&p.y<9.5){hit=1;hurtO(3);return false}if(p.z<Z0-8||p.y<-1)return false})}}}
 function sOrb(){P.fire={at:.3,fn:()=>{const m=new T.Mesh(new T.SphereGeometry(.7,16,12),bm(0xffffff)),gp=new T.Group(),h=gl(0xffffff,4);m.material.color.setRGB(2.5,3.5,4);h.material.color.setRGB(.6,1.4,2.4);gp.add(m,h);const sx=P.x,ph=rnd(0,6.28);snd(300,.4,.3);react(O.x,1);
  add(gp,(dt,e)=>{gp.position.set(sx+3.6*Math.sin(e.t*3.1+ph),3.2+.6*Math.sin(e.t*7),-1-22*e.t);const q=gp.position;for(let i=0;i<2;i++)fx(q.x+rnd(-.6,.6),q.y+rnd(-.6,.6),q.z,0,0,0,0x9fe0ff);flash.position.copy(q);flash.color.set(0x88ccff);flash.intensity=3;
@@ -672,7 +795,7 @@ function animOgre(dt,now){const b=og.bones,r=Array(13).fill(0),s=O.st,a=ATK[s],k
  if(s==='spin'&&k>.1&&k<.9)O.spin+=dt*16;else O.spin+=(Math.round(O.spin/6.283)*6.283-O.spin)*Math.min(1,dt*8);
  O.fall+=((s==='ko'?1:0)-O.fall)*Math.min(1,dt*3);og.pivot.rotation.x=-O.fall*1.45;og.pivot.position.y=2-1.25*O.fall;og.spinG.rotation.y=O.spin+.05*Math.sin(now*.0011);
  og.grp.position.set(O.x,hop,Z0);og.grp.rotation.z=(LX[O.lane]-O.x)*.02+.018*Math.sin(now*.0013);og.mat.emissive.setRGB(O.fl*.9+(O.guard>0?.3:0)+LP.gl,O.fl*.5+LP.gl*.04,O.fl*.3+LP.gl*.02);
- og.grp.updateMatrixWorld(true);if(G.lv>=6&&O.fall<.5)for(let q=0;q<5;q++){b[[0,1,1,3,5,2][Math.random()*6|0]].localToWorld(v3.set(rnd(-.7,.7),rnd(-.3,.6),rnd(-.4,.5)));fx(v3.x,v3.y,v3.z,rnd(-.5,.5),rnd(2,4.5),rnd(-.3,.6),Math.random()<.5?0xff5a10:0xffc040)}const ge=s==='laser'?sm(k,.3,.42)*(1-sm(k,.85,1)):0;[0,1].forEach(i=>{b[2].localToWorld(v3.set(i?.33:-.33,.22,.75));eyes[i].position.copy(v3);eyes[i].visible=ge>.02;eyes[i].material.color.setRGB(4*ge,.4*ge,.3*ge);eyes[i].scale.setScalar(.5+1.1*ge)});
+ og.grp.updateMatrixWorld(true);if(G.lv>=6&&O.fall<.5){for(let q=0;q<4;q++){b[[0,1,1,3,5,2,4,6,7,10][Math.random()*10|0]].localToWorld(v3.set(rnd(-.6,.6),rnd(-.3,.6),rnd(-.4,.5)));flame(v3.x,v3.y,v3.z,0)}for(let q=0;q<3;q++)flame(O.x+rnd(-4.2,4.2),.1,Z0+rnd(-2.5,3),1)}if(G.lv>=6&&O.fall<.5)for(let q=0;q<5;q++){b[[0,1,1,3,5,2][Math.random()*6|0]].localToWorld(v3.set(rnd(-.7,.7),rnd(-.3,.6),rnd(-.4,.5)));fx(v3.x,v3.y,v3.z,rnd(-.5,.5),rnd(2,4.5),rnd(-.3,.6),Math.random()<.5?0xff5a10:0xffc040)}const ge=s==='laser'?sm(k,.3,.42)*(1-sm(k,.85,1)):0;[0,1].forEach(i=>{b[2].localToWorld(v3.set(i?.33:-.33,.22,.75));eyes[i].position.copy(v3);eyes[i].visible=ge>.02;eyes[i].material.color.setRGB(4*ge,.4*ge,.3*ge);eyes[i].scale.setScalar(.5+1.1*ge)});
  rimO.position.set(O.x,6,Z0+3);rimO.intensity=2.4+(O.guard>0?3:0)+2*ge+LP.gl*9+(G.lv>=6?.4+1.2*Math.sin(now*.017)*Math.sin(now*.0113):0)}
 const MS={r:Array(13).fill(0),z:Array(13).fill(0),zl:0,zr:0,tw:0,hy:0,hd:0};
 function animMage(dt,now){P.x+=(LX[P.lane]-P.x)*Math.min(1,dt*12);P.cast=Math.max(0,P.cast-dt*3);P.fall+=((P.hp<=0?1:0)-P.fall)*Math.min(1,dt*3);P.hit=Math.max(0,P.hit-dt*3);P.dj=Math.max(0,P.dj-dt*2.6);P.an.t+=dt;
@@ -716,7 +839,7 @@ R.setAnimationLoop(now=>{const dt=Math.min((now-last)/1000,.05);last=now;G.t+=dt
  animOgre(dt,now);animMage(dt,now);camUpd(dt);flash.intensity*=Math.exp(-dt*8);
  LM.forEach((m,i)=>{const a=LF[i]>0;m.material.color.set(a?0xff3020:0x4a8cff);m.material.opacity=a?.18+.12*Math.sin(now*.03):.06});
  dust.forEach(s=>{const d=s.userData;if(d.life>0){d.life-=dt*1.1;s.position.addScaledVector(d.v,dt);d.v.multiplyScalar(.95);s.scale.setScalar(.3+(1-d.life)*1.5);s.material.opacity=Math.max(0,d.life)*.22}});
- sparks.forEach(s=>{const u=s.userData;if(u.life>0){u.life-=dt*3.2;s.position.addScaledVector(u.v,dt);u.v.multiplyScalar(.9);s.scale.setScalar(.2+u.life*.7);s.material.opacity=Math.max(0,u.life)}});
+ FLP.forEach(f=>{const u=f.userData;if(u.life>0){u.life-=dt*1.1;f.position.addScaledVector(u.v,dt);f.scale.setScalar((.5+(1-u.life)*1.1)*u.big*1.6*(.4+u.life*.6));f.material.color.g*=1;f.material.opacity=Math.max(0,u.life)*.55}else f.material.opacity=0});sparks.forEach(s=>{const u=s.userData;if(u.life>0){u.life-=dt*3.2;s.position.addScaledVector(u.v,dt);u.v.multiplyScalar(.9);s.scale.setScalar(.2+u.life*.7);s.material.opacity=Math.max(0,u.life)}});
  rings.forEach(s=>{const u=s.userData;if(u.life>0){u.life-=dt*4.5;s.scale.setScalar(u.sz*(.3+(1-u.life)));s.material.opacity=Math.max(0,u.life)}});
  mist.forEach((s,i)=>{s.position.x+=dt*(.12+i%3*.05);if(s.position.x>11)s.position.x=-11});motes.rotation.y+=dt*.03;
  bar('hp',P,dt);bar('ho',O,dt);
